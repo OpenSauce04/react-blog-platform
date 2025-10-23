@@ -1,8 +1,15 @@
 import Link from 'next/link'
 
-export function Post(params) {
+import { dbQuery } from './dbutils.js'
+
+import { Comment } from './comment.jsx'
+
+export async function Post(params) {
   const { id, name, content } = params.post
   const postURL = `/post/${id}`;
+
+  const commentData = (await dbQuery(`SELECT * FROM comments WHERE postid = ${id} ORDER BY id DESC`)).rows;
+
   return (
     <div key={id}>
       <hr/>
@@ -12,6 +19,15 @@ export function Post(params) {
       <p className="respect-newlines">
         "{content}"
       </p>
+      <br/>
+      <div>
+        Comments:
+        {
+          commentData.map((comment) => {
+            return <Comment key={comment.id} comment={comment} />
+          })
+        }
+      </div>
     </div>
   );
 }
