@@ -1,10 +1,11 @@
-import { Post } from './post.jsx'
+import pg from "pg";
+
+import { PostList } from './postlist.jsx'
 
 export default function Home() {
   return (
     <>
-      <Post id={1} content="Hello World!" />
-      <Post id={2} content="Goodbye World!" />
+      <PostList />
     </>
   );
 }

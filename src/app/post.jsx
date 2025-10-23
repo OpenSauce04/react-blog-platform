@@ -1,15 +1,16 @@
 import Link from 'next/link'
 
 export function Post(params) {
-  const postURL = `/post/${params.id}`;
+  const { id, name, content } = params.post
+  const postURL = `/post/${id}`;
   return (
-    <div key={params.id}>
+    <div key={id}>
       <hr/>
       <p>
-        <Link href={postURL}>Post #{params.id}</Link>
+        <Link href={postURL}>Post #{id}</Link> from {name}
       </p>
       <p className="respect-newlines">
-        "{params.content}"
+        "{content}"
       </p>
     </div>
   );
