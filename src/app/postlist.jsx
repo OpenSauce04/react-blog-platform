@@ -2,7 +2,7 @@ import { dbQuery } from './dbutils.js'
 import { Post } from './post.jsx'
 
 export async function PostList() {
-  const postData = (await dbQuery("SELECT * FROM posts ORDER BY id DESC")).rows;
+  const postData = (await dbQuery('SELECT * FROM posts ORDER BY id DESC')).rows;
 
   return (
     <>
