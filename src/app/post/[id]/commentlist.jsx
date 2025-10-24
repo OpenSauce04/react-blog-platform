@@ -1,4 +1,4 @@
-import { dbQuery } from './dbutils.js'
+import { dbQuery } from '../../dbutils.js'
 
 import { Comment } from './comment.jsx'
 
@@ -8,7 +8,7 @@ export async function CommentList(params) {
 
   return (
       <div>
-        Comments:
+        <h4>Comments:</h4>
         {
           commentData.map((comment) => {
             return <Comment key={comment.id} comment={comment} />

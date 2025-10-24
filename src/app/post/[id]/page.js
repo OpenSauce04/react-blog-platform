@@ -1,7 +1,8 @@
 import { dbQuery } from '../../dbutils.js'
 
 import { Post } from '../../post.jsx'
-import { CommentList } from '../../commentlist.jsx'
+import { CommentList } from './commentlist.jsx'
+import { NewComment } from './newcomment.jsx'
 
 export default async function PostPage({ params }) {
   const id = (await params).id
@@ -10,6 +11,8 @@ export default async function PostPage({ params }) {
   return (
     <>
       <Post post={post} />
+      <br/>
+      <NewComment postId={id} />
       <br/>
       <CommentList postId={id} />
     </>

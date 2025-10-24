@@ -1,5 +1,3 @@
-'use server'
-
 import { redirect } from 'next/navigation';
 
 import { dbQuery } from './dbutils.js'

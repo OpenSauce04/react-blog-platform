@@ -1,4 +1,4 @@
-import { dbQuery } from './dbutils.js'
+import { dbQuery } from '../../dbutils.js'
 
 export async function Comment(params) {
   const { id, name, content } = params.comment;
