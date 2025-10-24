@@ -1,6 +1,10 @@
+'use server'
+
+import { redirect } from 'next/navigation';
+
 import { dbQuery } from './dbutils.js'
 
-export function NewPost() {
+export async function NewPost(params) {
   async function submitPost(formData) {
     'use server';
 
@@ -8,6 +12,8 @@ export function NewPost() {
     const content = formData.get('content');
 
     await dbQuery('INSERT INTO posts(name, content) VALUES($1, $2)', [name, content]);
+
+    redirect('/') // Refresh
   }
 
   return (
