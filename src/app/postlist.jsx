@@ -9,7 +9,10 @@ export async function PostList() {
       <h2>Posts</h2>
       {
         postData.map((post) => {
-          return <Post key={post.id} post={post} />
+          return <div key={post.id}>
+                   <hr/>
+                   <Post post={post} />
+                 </div>
         })
       }
     </>
