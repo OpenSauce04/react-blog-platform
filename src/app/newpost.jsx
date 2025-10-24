@@ -13,7 +13,12 @@ export async function NewPost(params) {
 
     await dbQuery('INSERT INTO posts(name, content) VALUES($1, $2)', [name, content]);
 
-    redirect('/') // Refresh
+    // This is bad and ugly but I'm not sure how else to approach it
+    const newPostId = (await dbQuery(
+      'SELECT id FROM posts WHERE name = $1 AND content = $2',[name, content]
+    )).rows.reverse()[0].id;
+
+    redirect(`/post/${newPostId}`)
   }
 
   return (
