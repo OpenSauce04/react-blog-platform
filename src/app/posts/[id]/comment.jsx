@@ -9,12 +9,17 @@ export async function Comment(params) {
 
   return (
     <div key={id}>
+      <br/>
       <p>
-        Comment from {name} <CommentDeleteButton commentId={id} />
+        Comment from {name}
       </p>
       <p className="respect-newlines">
         "{content}"
       </p>
+      <br/>
+      <CommentDeleteButton commentId={id} />
+      <br/>
+      <br/>
     </div>
   )
 }

@@ -11,7 +11,10 @@ export async function CommentList(params) {
         <h4>Comments:</h4>
         {
           commentData.map((comment) => {
-            return <Comment key={comment.id} comment={comment} />
+            return <div key={comment.id}>
+                     <Comment comment={comment} />
+                     <hr/>
+                   </div>
           })
         }
       </div>

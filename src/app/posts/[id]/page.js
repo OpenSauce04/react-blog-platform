@@ -28,6 +28,8 @@ export default async function PostPage({ params }) {
       <br/>
       <NewComment postId={id} />
       <br/>
+      <hr/>
+      <br/>
       <CommentList postId={id} />
     </>
   );
