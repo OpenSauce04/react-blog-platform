@@ -1,6 +1,7 @@
 import { dbQuery } from '../../dbutils.js'
 
 import { Post } from '../../post.jsx'
+import { PostDeleteButton } from './postdeletebutton.jsx'
 import { CommentList } from './commentlist.jsx'
 import { NewComment } from './newcomment.jsx'
 
@@ -11,7 +12,8 @@ export default async function PostPage({ params }) {
   return (
     <>
       <Post post={post} />
-      <br/>
+      <PostDeleteButton postId={id} />
+      <br/><br/>
       <NewComment postId={id} />
       <br/>
       <CommentList postId={id} />

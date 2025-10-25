@@ -1,5 +1,7 @@
 import { dbQuery } from '../../dbutils.js'
 
+import { CommentDeleteButton } from './commentdeletebutton.jsx'
+
 export async function Comment(params) {
   const { id, name, content } = params.comment;
 
@@ -8,7 +10,7 @@ export async function Comment(params) {
   return (
     <div key={id}>
       <p>
-        Comment from {name}
+        Comment from {name} <CommentDeleteButton commentId={id} />
       </p>
       <p className="respect-newlines">
         "{content}"
