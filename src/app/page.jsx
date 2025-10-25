@@ -9,7 +9,10 @@ export default async function HomePage({ searchParams }) {
     <>
       <Title />
       <NewPost />
-      <br />
+      <br/>
+      <hr/>
+      <hr/>
+      <br/>
       <PostList byOldest={byOldest} />
     </>
   );

@@ -16,6 +16,8 @@ export async function PostList(params) {
     <>
       <h2>Posts</h2>
       <SortButton byOldest={byOldest}/>
+      <br/>
+      <br/>
       {
         postData.map((post) => {
           return <div key={post.id}>
