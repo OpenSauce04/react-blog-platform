@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 export function SortButton(params) {
   var displayString = 'Newest'
   var redirectString = '/?byOldest=1'
@@ -10,8 +12,10 @@ export function SortButton(params) {
   }
 
   return (
-    <button onClick={() => {window.location.href = redirectString}}>
-      Sort by: {displayString}
-    </button>
+    <Link href={redirectString}>
+      <button>
+        Sort by: {displayString}
+      </button>
+    </Link>
   )
 }
