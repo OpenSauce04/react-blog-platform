@@ -16,7 +16,7 @@ export async function NewPost(params) {
       'SELECT id FROM posts WHERE name = $1 AND content = $2',[name, content]
     )).rows.reverse()[0].id;
 
-    redirect(`/post/${newPostId}`)
+    redirect(`/posts/${newPostId}`)
   }
 
   return (

@@ -4,7 +4,7 @@ import { dbQuery } from './dbutils.js'
 
 export async function Post(params) {
   const { id, name, content } = params.post;
-  const postURL = `/post/${id}`;
+  const postURL = `/posts/${id}`;
   return (
     <div key={id}>
       <br/>
