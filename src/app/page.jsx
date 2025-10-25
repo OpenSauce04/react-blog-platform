@@ -1,3 +1,4 @@
+import { Title } from './title.jsx'
 import { PostList } from './postlist.jsx'
 import { NewPost } from './newpost.jsx'
 
@@ -6,9 +7,7 @@ export default async function HomePage({ searchParams }) {
   console.log(byOldest)
   return (
     <>
-      <center>
-        <h1>Open Blog</h1>
-      </center>
+      <Title />
       <NewPost />
       <br />
       <PostList byOldest={byOldest} />

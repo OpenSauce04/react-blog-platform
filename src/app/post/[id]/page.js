@@ -1,5 +1,8 @@
+import Link from 'next/link'
+
 import { dbQuery } from '../../dbutils.js'
 
+import { Title } from '../../title.jsx'
 import { Post } from '../../post.jsx'
 import { PostDeleteButton } from './postdeletebutton.jsx'
 import { CommentList } from './commentlist.jsx'
@@ -11,6 +14,12 @@ export default async function PostPage({ params }) {
 
   return (
     <>
+      <Title />
+      <Link href="/">
+        <button>
+          &larr; Back
+        </button>
+      </Link>
       <Post post={post} />
       <PostDeleteButton postId={id} />
       <br/>
