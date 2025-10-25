@@ -6,6 +6,9 @@ export default async function HomePage({ searchParams }) {
   console.log(byOldest)
   return (
     <>
+      <center>
+        <h1>Open Blog</h1>
+      </center>
       <NewPost />
       <br />
       <PostList byOldest={byOldest} />

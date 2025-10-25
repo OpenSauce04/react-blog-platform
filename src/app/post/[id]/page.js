@@ -13,7 +13,10 @@ export default async function PostPage({ params }) {
     <>
       <Post post={post} />
       <PostDeleteButton postId={id} />
-      <br/><br/>
+      <br/>
+      <br/>
+      <hr/>
+      <br/>
       <NewComment postId={id} />
       <br/>
       <CommentList postId={id} />

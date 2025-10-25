@@ -7,12 +7,15 @@ export async function Post(params) {
   const postURL = `/post/${id}`;
   return (
     <div key={id}>
+      <br/>
       <p>
-        <Link href={postURL}>Post #{id}</Link> from {name}
+        <Link href={postURL}>Post #{id}</Link> from {name}:
       </p>
+      <br/>
       <p className="respect-newlines">
-        "{content}"
+        {content}
       </p>
+      <br/>
     </div>
   );
 }
