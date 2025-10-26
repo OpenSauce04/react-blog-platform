@@ -15,7 +15,7 @@ export async function CommentList(params) {
         {
           commentData.map((comment) => {
             return <div key={comment.id}>
-                     <Comment comment={comment} />
+                     <Comment comment={comment} postId={postId} />
                      <hr/>
                    </div>
           })
