@@ -7,6 +7,7 @@ export function PostDeleteButton(params) {
 
   async function deletePost() {
     'use server'
+    await dbQuery(`DELETE FROM comments WHERE postid=${postId}`)
     await dbQuery(`DELETE FROM posts WHERE id=${postId}`)
     redirect('/')
   }
